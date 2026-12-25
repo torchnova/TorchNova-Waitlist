@@ -1,10 +1,17 @@
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, press = (b, i) => b.forEach((x, n) => x.setAttribute('aria-pressed', n === i));
 const bar = $('header'), over = bar.classList.contains('over'), roll = () => { if (over) bar.classList.toggle('over', scrollY < 40 && !bar.classList.contains('open')); }; addEventListener('scroll', roll, { passive: true }); roll();
+/* the header takes the colour of whatever is under it: black over black, white over white */
+const lum = (r, g, b) => r * .299 + g * .587 + b * .114;
+const under = () => { for (const el of document.elementsFromPoint(8, bar.offsetHeight + 2)) { if (bar.contains(el)) continue; if (el.closest('.night, .hero, .lead, .cta, footer')) return true;
+  if (el.tagName === 'CANVAS') { const g = el.getContext('2d'); if (g) { const [r, gr, b, a] = g.getImageData(2, 2, 1, 1).data; if (a > 200) return lum(r, gr, b) < 110; } continue; }
+  const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (c && (c.length < 4 || +c[3] > .5)) return lum(+c[0], +c[1], +c[2]) < 110; } return false; };
+let queued = false; const tone = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; bar.classList.toggle('dark', !bar.classList.contains('over') && !bar.classList.contains('open') && under()); }); };
+['scroll', 'resize', 'load'].forEach(e => addEventListener(e, tone, { passive: true })); addEventListener('scrollend', tone); tone();
 
 /* menus */
 const has = $$('.has'), shut = k => has.forEach(h => h !== k && (h.classList.remove('show'), $('button', h).setAttribute('aria-expanded', false)));
 has.forEach(h => { const b = $('button', h), set = v => { shut(h); h.classList.toggle('show', v); b.setAttribute('aria-expanded', v); }; b.onclick = () => set(matchMedia('(hover:hover) and (min-width:861px)').matches ? true : !h.classList.contains('show')); h.onpointerenter = e => e.pointerType === 'mouse' && innerWidth > 860 && set(true); h.onpointerleave = e => e.pointerType === 'mouse' && innerWidth > 860 && set(false); });
-$('#menu').onclick = e => { const v = bar.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', v); e.currentTarget.textContent = v ? 'Close' : 'Menu'; roll(); };
+$('#menu').onclick = e => { const v = bar.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', v); e.currentTarget.textContent = v ? 'Close' : 'Menu'; roll(); tone(); };
 addEventListener('keydown', e => e.key === 'Escape' && shut()); addEventListener('click', e => !e.target.closest('.has') && shut()); addEventListener('focusin', e => !e.target.closest('.has') && shut());
 
 /* drawings arrive once, when you reach them */

@@ -218,3 +218,35 @@ footer .huge{font-size:min(10.6vw,148px)!important;line-height:1;text-align:cent
 @media(max-width:860px){.hero.film{height:calc(100vh + 80px);height:calc(100lvh + 80px);padding-bottom:calc(100lvh - 100svh + 80px)}}
 /* phones: shorter slides under "Second brain for your business" */
 @media(max-width:860px){.trio3 canvas{height:40svh}.sec>.wide{height:54svh}}
+
+/* header matches what is under it */
+header.dark:not(.open){background:#0c0c0b;color:#fff;border-color:rgba(255,255,255,.14)}header.dark:not(.open) .talk{background:#fff;color:var(--ink)}
+
+/* phones: less empty space between and inside sections */
+@media(max-width:860px){
+.sec{padding-top:0}
+.sec>.head,.night .sec>.head{padding-top:44px;padding-bottom:24px}
+.night{margin-top:-2px;position:relative}
+.tint{margin-top:0}
+.sec .center,.center{padding-top:44px;padding-bottom:24px}
+.trio3 figcaption{padding:18px 20px 28px}
+.job .show{height:440px}
+.track.live .plates{height:min(440px,calc(100svh - 230px))}
+.sec>.wide{height:350px}
+.night .sec>.head{padding-top:32px}
+.split.art figure{min-height:420px}
+main>section.wall[class]{min-height:440px;height:56svh;margin-top:0}
+.cta{height:480px}
+}
+
+/* privacy and terms */
+.legal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:clamp(120px,14vw,176px) var(--p) 110px}.legal h1{font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.04em;margin:0}.legal-head p{margin-top:14px;color:#64655c}.prose{max-width:36em;color:#4a4b44;font-size:17px;line-height:1.6}.prose>*+*{margin-top:16px}.prose h2{font-size:21px;letter-spacing:-.02em;color:#0c0c0b;border-top:1px solid var(--line);padding-top:26px;margin-top:34px}.prose ul{padding-left:20px;list-style:disc}.prose li+li{margin-top:6px}.prose a{color:#0c0c0b;text-decoration:underline}
+@media(max-width:860px){.legal{grid-template-columns:1fr;gap:28px;padding:104px 20px 72px}}
+
+/* who we are: Insisor, set quietly: small logo, plain columns, a faint mark behind */
+.sec.insisor{position:relative;overflow:hidden;padding-bottom:40px}.insisor .ghost{position:absolute;right:-90px;top:20px;width:520px;height:520px;filter:invert(1);mix-blend-mode:multiply;opacity:.045;pointer-events:none}
+.insisor .intro,.insisor ul,.insisor .foot{position:relative;margin-inline:var(--p)}.insisor .lockup{display:inline-flex;align-items:center;gap:10px}.insisor .lockup img{width:52px;height:52px;border-radius:50%;clip-path:circle(46%)}.insisor .lockup span{font-family:Wide,sans-serif;font-stretch:125%;font-weight:850;font-size:26px;letter-spacing:-.02em}
+.insisor h2{margin-top:28px;font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.04em;max-width:13em}.insisor .intro p{margin-top:18px;font-size:19px;color:#64655c;max-width:30em}
+.insisor ul{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;padding:0;list-style:none}.insisor li{border-top:1px solid var(--line);padding-top:22px}.insisor h3{font-size:20px}.insisor li p{margin-top:8px;color:#64655c;max-width:22em}
+.insisor .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:44px;color:#64655c;font-size:15px}.insisor .foot a{color:#0c0c0b}
+@media(max-width:860px){.sec.insisor{padding-top:48px}.insisor .ghost{right:-130px;top:10px;width:340px;height:340px}.insisor .intro,.insisor ul,.insisor .foot{margin-inline:20px}.insisor ul{grid-template-columns:1fr;gap:22px;margin-top:36px}.insisor h2{font-size:9.6vw}}

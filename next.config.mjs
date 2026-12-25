@@ -6,7 +6,7 @@ const nextConfig = {
     const page = (source) => ({ source, destination: `${source === "/" ? "" : source}/index.html` });
     return {
       beforeFiles: ["/", "/platform", "/safety", "/industries", "/industries/insurance", "/industries/legal",
-        "/industries/healthcare", "/industries/finance", "/about", "/contact"].map(page),
+        "/industries/healthcare", "/industries/finance", "/about", "/contact", "/privacy", "/terms"].map(page),
     };
   },
   async redirects() {

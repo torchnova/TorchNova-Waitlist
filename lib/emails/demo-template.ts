@@ -3,15 +3,14 @@ import { SITE } from "@/lib/site";
 import { prettyPhone } from "@/lib/phone";
 
 /*
- * Demo-request emails, styled after the website: light grey canvas, one
- * Helvetica family, hairline rules, a typeset wordmark (no images, so it
- * renders the same everywhere). Table layout + inline styles throughout —
+ * Demo-request emails, styled after the website: off-white canvas, a
+ * black band with the wordmark, a white card, hairline rules. Table layout + inline styles throughout —
  * email clients ignore CSS variables and most <style> blocks.
  */
-const BG = "#e9eee7";
-const INK = "#0f0f0f";
-const INK_2 = "#5c5c5c";
-const RULE = "#d6d6d6";
+const BG = "#f2f2ec";
+const INK = "#0c0c0b";
+const INK_2 = "#64655c";
+const RULE = "#e2e2da";
 const FONT = "'Helvetica Neue',Helvetica,Arial,sans-serif";
 
 export const DEMO_CONFIRM_SUBJECT = "Thanks for requesting a TorchNova demo";
@@ -61,17 +60,15 @@ export function demoConfirmHtml({ data, siteUrl, receivedAt = new Date() }: Conf
     <tr><td align="center" style="padding:32px 16px 40px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
 
-        <tr><td style="padding:0 0 10px;font-family:${FONT};font-size:46px;line-height:1;font-weight:700;letter-spacing:-1.5px;color:${INK};">TORCHNOVA</td></tr>
-        ${rule}
-        <tr><td style="padding:8px 0 0;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td>${small("Demo request", INK)}</td>
-            <td align="right">${small(`Received&nbsp;&nbsp;&nbsp;${fmtDate(receivedAt)}`, INK)}</td>
-          </tr></table>
+        <tr><td bgcolor="${INK}" style="background:${INK};border-radius:18px 18px 0 0;padding:28px 32px 36px;">
+          <img src="${site}/brand/email/wordmark-light.png" width="155" height="16" alt="TORCHNOVA" style="display:block;width:155px;height:16px;border:0;font-family:${FONT};font-size:18px;font-weight:700;color:#f2f2ec;" />
+          <div style="padding:48px 0 0;font-family:${FONT};font-size:38px;line-height:1.05;font-weight:700;letter-spacing:-1.2px;color:#f2f2ec;">Thank you, ${first}.</div>
+          <div style="padding:14px 0 0;font-family:${FONT};font-size:13px;line-height:1.4;color:#a9a99f;">Demo request &middot; received ${fmtDate(receivedAt)}</div>
         </td></tr>
+        <tr><td bgcolor="#ffffff" style="background:#ffffff;border-radius:0 0 18px 18px;padding:8px 32px 30px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 
-        <tr><td style="padding:56px 0 0;font-family:${FONT};font-size:44px;line-height:1;font-weight:500;letter-spacing:-2px;color:${INK};">Thank you, ${first}.</td></tr>
-        <tr><td style="padding:22px 0 44px;font-family:${FONT};font-size:17px;line-height:1.45;color:${INK_2};">
+        <tr><td style="padding:22px 0 30px;font-family:${FONT};font-size:17px;line-height:1.45;color:${INK_2};">
           Thanks for requesting a demo of TorchNova. We&rsquo;re excited to show you what we&rsquo;ve been building, and we&rsquo;ll be in touch soon.
         </td></tr>
 
@@ -101,9 +98,10 @@ export function demoConfirmHtml({ data, siteUrl, receivedAt = new Date() }: Conf
         <tr><td style="padding:22px 0 0;font-family:${FONT};font-size:15px;line-height:1.5;color:${INK_2};">
           Something to add or change? Write to us at <a href="mailto:${escAttr(SITE.contactEmail)}" style="color:${INK};text-decoration:underline;">${mail}</a>.
         </td></tr>
-        <tr><td style="padding:18px 0 56px;font-family:${FONT};font-size:15px;line-height:1.5;color:${INK};">&mdash; The TorchNova Team</td></tr>
+        <tr><td style="padding:18px 0 0;font-family:${FONT};font-size:15px;line-height:1.5;color:${INK};">&mdash; The TorchNova Team</td></tr>
 
-        ${rule}
+        </table>
+        </td></tr>
         <tr><td style="padding:12px 0 0;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
             <td valign="top">${small(`&copy; ${SITE.year} TorchNova`)}</td>
