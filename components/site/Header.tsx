@@ -13,11 +13,11 @@ export function Header() {
           <Spark />
         </Link>
         <nav className="nav-links" aria-label="Primary">
-          <Link href="/#philosophy" className="c1">Philosophy</Link>
-          <Link href="/#platform" className="c3">Platform</Link>
-          <Link href="/#principles" className="c4">Principles</Link>
-          <Link href="/#contact" className="c5">Contact</Link>
-          <Link href="/demo" className="c7">Request a demo</Link>
+          <a href="/platform" className="c1">What it does</a>
+          <a href="/safety" className="c3">Data safety</a>
+          <a href="/industries" className="c4">Industries</a>
+          <a href="/about" className="c5">Who we are</a>
+          <a href="/contact" className="c7">Talk to us</a>
         </nav>
       </div>
     </header>

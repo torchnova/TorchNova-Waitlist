@@ -15,15 +15,15 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#e9eee7",
-          color: "#0f0f0f",
+          background: "#0c0c0b",
+          color: "#d4ff3f",
           padding: "48px 56px",
           fontFamily: "Helvetica, Arial, sans-serif",
         }}
       >
         <div style={{ fontSize: 168, fontWeight: 700, letterSpacing: -6, lineHeight: 1 }}>TORCHNOVA</div>
         <div style={{ fontSize: 34, letterSpacing: -1, maxWidth: 700 }}>
-          A private platform for founders.
+          Sovereign AI for regulated businesses.
         </div>
       </div>
     ),

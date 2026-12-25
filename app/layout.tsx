@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "TorchNova",
   description:
-    "TorchNova is a private platform for founders: one place for the people, the plan and the work behind a new company.",
+    "Sovereign AI for regulated businesses, built in Calgary.",
   openGraph: {
     title: "TorchNova",
-    description: "A private platform for founders.",
+    description: "Sovereign AI for regulated businesses.",
     siteName: "TorchNova",
     type: "website",
   },

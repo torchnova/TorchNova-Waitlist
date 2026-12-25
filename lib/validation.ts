@@ -2,13 +2,13 @@ import { z } from "zod";
 import { isValidE164 } from "@/lib/phone";
 
 /** Roles offered in the demo form. Kept short and generic on purpose. */
+// The contact form sends the visitor's industry in the `role` field.
 export const DEMO_ROLES = [
-  "Founder / Co-founder",
-  "Executive",
-  "Operator / Team lead",
-  "Investor",
-  "Accelerator / Program",
-  "Other",
+  "Insurance",
+  "Legal",
+  "Healthcare",
+  "Finance",
+  "Something else",
 ] as const;
 
 export const emailSchema = z
@@ -39,9 +39,8 @@ export const demoRequestSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "Phone number is required")
-    .max(24, "Phone number is too long")
-    .refine(isValidE164, "Enter a valid phone number"),
+        .max(24, "Phone number is too long")
+    .refine((v) => v === "" || isValidE164(v), "Enter a valid phone number"),
   organization: z
     .string()
     .trim()
@@ -50,6 +49,8 @@ export const demoRequestSchema = z.object({
   role: z.enum(DEMO_ROLES, {
     errorMap: () => ({ message: "Select your role" }),
   }),
+  /** Sent to the team by email; not stored in the database. */
+  message: z.string().trim().max(1000, "Please keep this under 1,000 characters").default(""),
   agreeToPrivacy: z.literal(true, {
     errorMap: () => ({ message: "Please accept the Privacy Policy" }),
   }),

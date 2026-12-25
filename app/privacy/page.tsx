@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 // TODO: have this reviewed by counsel. A reasonable starting template, not legal advice.
 const COMPANY = SITE.name;
 const CONTACT_EMAIL = SITE.contactEmail;
-const LAST_UPDATED = "November 16, 2026";
+const LAST_UPDATED = "December 24, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -25,8 +25,9 @@ export default function PrivacyPage() {
       <p>When you request a demo, we collect:</p>
       <ul>
         <li>Your first and last name</li>
-        <li>Your organization and role</li>
-        <li>Your email address and phone number</li>
+        <li>Your organization</li>
+        <li>Your email address, and phone number if you give one</li>
+        <li>Your industry, and anything you write about the job</li>
         <li>The date and time of your request</li>
       </ul>
       <p>

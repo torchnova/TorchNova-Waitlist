@@ -91,9 +91,9 @@ export function demoConfirmHtml({ data, siteUrl, receivedAt = new Date() }: Conf
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
             ${detail("Name", `${first} ${esc(data.lastName)}`)}
             ${detail("Organization", org)}
-            ${detail("Role", esc(data.role))}
+            ${detail("Industry", esc(data.role))}
             ${detail("Email", esc(data.email))}
-            ${detail("Phone", esc(prettyPhone(data.phone)))}
+            ${data.phone ? detail("Phone", esc(prettyPhone(data.phone))) : ""}
           </table>
         </td></tr>
 
@@ -137,9 +137,9 @@ export function demoConfirmText({ data, siteUrl, receivedAt = new Date() }: Conf
     "Your details",
     `Name:          ${data.firstName} ${data.lastName}`,
     `Organization:  ${data.organization}`,
-    `Role:          ${data.role}`,
+    `Industry:      ${data.role}`,
     `Email:         ${data.email}`,
-    `Phone:         ${prettyPhone(data.phone)}`,
+    `Phone:         ${data.phone ? prettyPhone(data.phone) : "not given"}`,
     "",
     `Something to add or change? Write to us at ${SITE.contactEmail}.`,
     "",
@@ -157,9 +157,10 @@ export function demoNotifyText(d: DemoRequestInput): string {
     "",
     `Name:         ${d.firstName} ${d.lastName}`,
     `Email:        ${d.email}`,
-    `Phone:        ${prettyPhone(d.phone)}`,
+    `Phone:        ${d.phone ? prettyPhone(d.phone) : "not given"}`,
     `Organization: ${d.organization}`,
-    `Role:         ${d.role}`,
+    `Industry:     ${d.role}`,
+    `Job:          ${d.message || "not given"}`,
     `Received:     ${new Date().toISOString()}`,
   ].join("\n");
 }

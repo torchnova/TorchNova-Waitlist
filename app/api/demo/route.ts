@@ -66,7 +66,7 @@ export async function POST(request: Request): Promise<NextResponse<DemoResponse>
   // to send repeated mail to someone else's inbox.
   let recentForEmail = 0;
   try {
-    const { agreeToPrivacy: _consent, ...record } = data;
+    const { agreeToPrivacy: _consent, message: _message, ...record } = data;
     recentForEmail = await prisma.demoRequest.count({
       where: { email: record.email, createdAt: { gt: new Date(Date.now() - 86_400_000) } },
     });
