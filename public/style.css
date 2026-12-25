@@ -201,7 +201,7 @@ main>section.wall[class]{min-height:78svh;align-items:center}
 .logo{font-size:21px}
 footer .huge{font-size:min(10.6vw,148px)!important;line-height:1;text-align:center;margin:40px 0 0;padding-bottom:.25em}
 /* the open A: no crossbar */
-.logo svg.lam,.huge svg.lam{width:.86em;height:.715em;vertical-align:baseline}
+.logo svg.lam,.huge svg.lam{width:.84em;height:.69em;vertical-align:baseline}
 /* TN mark beside the name */
 .logo{gap:11px}.logo svg.tn{height:27px;width:auto;flex:none}
 /* compact menus: a short list under the word, a small picture beside each link */

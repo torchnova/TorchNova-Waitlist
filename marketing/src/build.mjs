@@ -1,8 +1,10 @@
+import { createHash } from 'node:crypto';
 // Writes every page into public/. Run with: npm run build
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { INDUSTRIES } from './industries.js';
 /* the TN mark: header, opening animation and menu drawings all use this shape */
 const path = 'M4 8H62V27H43V92H23V27H4ZM50 92V39H66L80 66V8H98V92H82L68 65V92Z';
+const v = f => `/${f}?v=${createHash('md5').update(readFileSync(`public/${f}`)).digest('hex').slice(0, 8)}`;
 const plain = t => t.replace(/\{\w:([^}]*)\}/g, '$1'), hi = t => t.replace(/\{\w:([^}]*)\}/g, '<mark>$1</mark>');
 
 /* Photos, all free to use under the Unsplash licence. Loaded from Unsplash while this is a draft. */
@@ -80,8 +82,8 @@ function page(p, title, desc, body, end = cta) {
   [title, desc] = SEO[p] || [title, desc];
   mkdirSync(`public${p}`, { recursive: true });
   writeFileSync(`public${p}index.html`, `<!DOCTYPE html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${clean(p)}"><link rel="canonical" href="${SITE}${clean(p)}"><meta property="og:site_name" content="TorchNova"><meta property="og:locale" content="en_CA"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0b"><script type="application/ld+json">${ld(p, title, desc)}</script><meta property="og:image" content="https://torchnova.com/opengraph-image"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/rcb.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="/style.css"></head>
-<body>${header(p)}<main>${body}${p === '/' || p === '/contact/' ? end : wall}</main>${footer}<script type="module" src="/app.js"></script><script type="module" src="/film.js"></script></body></html>`.replace(/href="(\/[a-z\/]+?)\/(#[a-z]+)?"/g, (_, u, h = '') => `href="${u}${h}"`));
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${clean(p)}"><link rel="canonical" href="${SITE}${clean(p)}"><meta property="og:site_name" content="TorchNova"><meta property="og:locale" content="en_CA"><link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"><meta name="theme-color" content="#0c0c0b"><script type="application/ld+json">${ld(p, title, desc)}</script><meta property="og:image" content="${SITE}${v('og.png')}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${v('icon.svg')}" type="image/svg+xml"><link rel="preload" href="/fonts/rcb.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="${v('style.css')}"></head>
+<body>${header(p)}<main>${body}${p === '/' || p === '/contact/' ? end : wall}</main>${footer}<script type="module" src="${v('app.js')}"></script><script type="module" src="${v('film.js')}"></script></body></html>`.replace(/href="(\/[a-z\/]+?)\/(#[a-z]+)?"/g, (_, u, h = '') => `href="${u}${h}"`));
 }
 
 const shot = (name, label) => `<canvas data-shot="${name}" role="img" aria-label="${label}"></canvas>`;
