@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const COMPANY = SITE.name;
 const CONTACT_EMAIL = SITE.contactEmail;
 const JURISDICTION = "Canada";
-const LAST_UPDATED = "November 16, 2026";
+const LAST_UPDATED = "December 24, 2026";
 
 export default function TermsPage() {
   return (
@@ -43,7 +43,7 @@ export default function TermsPage() {
       <h2>3. Demo requests</h2>
       <p>
         When you request a demo, you provide your name, organization, role,
-        email address and phone number. Submitting a request does not guarantee
+        email address, and optionally a phone number. Submitting a request does not guarantee
         a demo or access to the platform. You are responsible for the accuracy
         of the information you submit.
       </p>
