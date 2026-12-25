@@ -7,8 +7,8 @@ document.querySelectorAll('canvas#film, canvas[data-shot]').forEach(c => {
   const out = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 4);
   const fill = col => { g.fillStyle = col; g.fillRect(0, 0, W, H); };
   const font = (px, w = 600) => { g.font = `${w} ${px}px RCB, system-ui`; };
-  const mark = (x, y, h, col, spin = 0) => { g.save(); g.translate(x, y); g.scale(Math.cos(spin), 1); g.scale(h / 204, h / 204); g.translate(-271.5, -560); g.scale(.25, .25); g.translate(0, 4344); g.scale(.1, -.1); g.fillStyle = col; g.fill(star); g.restore(); };
-  const coin = (x, y, d, bg, fg, spin) => { g.fillStyle = bg; g.beginPath(); g.arc(x, y, d / 2, 0, 7); g.fill(); mark(x, y, d * .7, fg, spin); const s = d * .7 / 204, w = 21 * s * Math.abs(Math.cos(spin || 0)); g.save(); g.beginPath(); g.arc(x, y, d / 2, 0, 7); g.clip(); g.fillStyle = fg; g.fillRect(x - w / 2, y + 93 * s, w, d / 2); g.restore(); };
+  const mark = (x, y, h, col, spin = 0) => { g.save(); g.translate(x, y); g.scale(Math.cos(spin), 1); g.scale(h / 122, h / 122); g.translate(-51, -50); g.fillStyle = col; g.fill(star); g.restore(); };
+  const coin = (x, y, d, bg, fg, spin) => { g.fillStyle = bg; g.beginPath(); g.arc(x, y, d / 2, 0, 7); g.fill(); mark(x, y, d * .7, fg, spin); };
   const lockup = (word, p, bg, fg, coinFg) => { const d = U * .085, fs = U * .075; font(fs); const tw = g.measureText(word).width, n = Math.ceil(word.length * out(p * 1.6)), x = W / 2 - (d + 16 + tw) / 2 * out(p * 1.6); coin(x + d / 2, H / 2, d, bg, fg); g.fillStyle = coinFg; g.textBaseline = 'middle'; g.fillText(word.slice(0, n), x + d + 16, H / 2 + fs * .04); };
   const pill = (x, y, text, bg, fg, p, right) => { if (p <= 0) return; const fs = Math.max(15, U * .026); font(fs, 500); const w = g.measureText(text).width + fs * 1.8, h = fs * 2.3, k = out(p); g.save(); g.translate((right ? x - w : x) + w / 2, y); g.scale(.7 + .3 * k, .7 + .3 * k); g.globalAlpha = k; g.fillStyle = bg; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.fillStyle = fg; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(text, 0, fs * .05); g.restore(); };
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -21,10 +21,16 @@ document.querySelectorAll('canvas#film, canvas[data-shot]').forEach(c => {
   const rings = t => { fill(LIME); g.strokeStyle = INK; const gap = U * .055; g.lineWidth = gap * .5; for (let i = 1; i < 26; i++) { const r = (i + (t * 1.6) % 1) * gap; g.beginPath(); for (let a = 0; a < 6.283; a += .0785) { const rr = r + Math.sin(a * 3 + i * .5 + t * 3) * gap * .12; g.lineTo(W / 2 + Math.cos(a) * rr * 1.08, H / 2 + Math.sin(a) * rr); } g.closePath(); g.stroke(); } };
   const letters = t => { fill(LIME); const s = Math.max(26, U * .042), words = 'reads asks guards saves torchnova remembers checks '; font(s * .52, 500); g.textAlign = 'center'; g.textBaseline = 'middle'; const cols = Math.ceil(W / s), rows = Math.ceil(H / s);
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const run = Math.floor((x + y * 7 + Math.floor(t * 9) * (y % 2 ? 1 : -1) + 400) / 6), on = (run * 13 + y * 5) % 7, bg = on === 0 ? INK : on === 3 ? PAPER : LIME; if (bg !== LIME) { g.fillStyle = bg; g.fillRect(x * s, y * s, s + 1, s + 1); } g.fillStyle = bg === INK ? PAPER : INK; g.fillText(words[(x + y * 11 + 400) % words.length], x * s + s / 2, y * s + s / 2); } g.textAlign = 'left'; };
+  const ico = (i, x, y, d, bg, fg) => { g.fillStyle = bg; g.beginPath(); g.arc(x, y, d / 2, 0, 7); g.fill(); g.save(); g.translate(x, y); g.scale(d / 40, d / 40); g.strokeStyle = fg; g.fillStyle = fg; g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; const q = new Path2D([
+    'M-10-7H10V10H-10ZM-10-1H10M-5-11V-6M5-11V-6',
+    'M-11-5H-6L-3-9H3L6-5H11V9H-11ZM0-3A5 5 0 1 0 .01-3',
+    'M-4-7H10M-4 0H10M-4 7H10M-10-7H-9M-10 0H-9M-10 7H-9',
+    'M-10 1L-3 8L10-7',
+    'M-9-1H9V11H-9ZM-5-1V-5A5 5 0 0 1 5-5V-1'][i]); g.stroke(q); g.restore(); };
   const MEM = [['Renewals', 'who is due'], ['Claims', 'photos first'], ['Your rules', 'followed every time'], ['Approvals', 'who said yes'], ['Private data', 'held back']];
   const memory = (t, p) => { fill(INK); const phone = W < 700, rh = Math.min(H / 6.4, 96), x = phone ? W * .06 : W * .54, w = phone ? W * .88 : Math.min(W * .34, 460), sel = Math.min(4, Math.floor(p * 6));
     if (!phone) { g.save(); g.beginPath(); g.rect(0, 0, W * .46, H); g.clip(); tunnel(t * .6); g.restore(); }
-    MEM.forEach(([a, b], i) => { const y = H / 2 + (i - 2) * rh * 1.08, k = out(p * 4 - i * .25), on = i === sel; g.globalAlpha = k; const xx = x + (1 - k) * 80; if (on) { g.fillStyle = LIME; g.beginPath(); g.roundRect(xx, y - rh / 2, w, rh, 14); g.fill(); } coin(xx + rh * .55, y, rh * .58, on ? INK : LIME, on ? LIME : INK); g.fillStyle = on ? INK : PAPER; font(rh * .27); g.textBaseline = 'alphabetic'; g.fillText(a, xx + rh * 1.05, y - rh * .02); g.globalAlpha = k * .65; font(rh * .19, 400); g.fillText(b, xx + rh * 1.05, y + rh * .26); g.globalAlpha = 1; }); };
+    MEM.forEach(([a, b], i) => { const y = H / 2 + (i - 2) * rh * 1.08, k = out(p * 4 - i * .25), on = i === sel; g.globalAlpha = k; const xx = x + (1 - k) * 80; if (on) { g.fillStyle = LIME; g.beginPath(); g.roundRect(xx, y - rh / 2, w, rh, 14); g.fill(); } ico(i, xx + rh * .55, y, rh * .58, on ? INK : LIME, on ? LIME : INK); g.fillStyle = on ? INK : PAPER; font(rh * .27); g.textBaseline = 'alphabetic'; g.fillText(a, xx + rh * 1.05, y - rh * .02); g.globalAlpha = k * .65; font(rh * .19, 400); g.fillText(b, xx + rh * 1.05, y + rh * .26); g.globalAlpha = 1; }); };
   const chat = p => { fill(PAPER); const l = W / 2 - Math.min(W * .42, 340), r = W / 2 + Math.min(W * .42, 340), y = H * .5, s = Math.max(56, U * .085); pill(l, y - s * 1.6, 'are we covered?', '#e2e2da', INK, p * 6); pill(l, y - s * .7, 'the pipe just burst', '#e2e2da', INK, p * 6 - 1); pill(r, y + s * .3, 'Yes. Send us photos.', LIME, INK, p * 6 - 2.6, true); pill(l, y + s * 1.3, 'that was fast', '#e2e2da', INK, p * 6 - 4); };
   const SHOTS = [
     [1.5, (t, p) => { fill(INK); lockup('torchnova', p, PAPER, INK, PAPER); }],
@@ -94,28 +100,59 @@ document.querySelectorAll('canvas#film, canvas[data-shot]').forEach(c => {
     const yes = p > .6; box(62, 352, 476, 58, yes ? INK : LIME, 29); say(yes ? 'Approved by the front desk' : 'Approve', 300, 381, 24, yes ? PAPER : INK, 600, 'center');
     const saved = out(p * 5 - 3.4); if (saved > 0) { g.globalAlpha = saved; tick(76, 448, INK, saved); say('Saved to Maria’s file', 104, 448, 23, INK); g.globalAlpha = 1; }
     say('Sample data', 538, 448, 19, '#8a8b80', 500, 'right'); });
-  /* the three promises on the home page, each with its own picture */
-  /* does the work: four jobs, finished one after another */
-  const doing = board(INK, (t, p) => { [['Renewal', 'Cole’s Bakery'], ['Referral', 'Maria L.'], ['Contract', 'Northfield Supply'], ['Reminder', 'Delta Movers']].forEach(([a, b], i) => {
-    const y = 24 + i * 122, q = Math.min(1, Math.max(0, p * 5 - i)), done = q >= 1;
-    box(20, y, 560, 104, done ? LIME : '#1d1d1a', 22); say(a, 50, y + 37, 32, done ? INK : PAPER, 600); say(b, 50, y + 75, 24, done ? '#2f3022' : '#8e8f84');
-    if (done) { box(496, y + 26, 52, 52, INK, 26); tick(520, y + 51, LIME, out((p * 5 - i - 1) * 3)); }
-    else { box(360, y + 46, 190, 12, '#33342e', 6); if (q > 0) box(360, y + 46, Math.max(12, 190 * q), 12, LIME, 6); } }); });
-  /* guards your data: an email on its way out, the private line covered before it leaves */
-  const shield = board(LIME, (t, p) => { const cover = out(p * 2.6 - .7), gone = out(p * 3.4 - 2.1), x = 40 + gone * 14;
-    box(x, 36, 520, 360, PAPER, 26); say('To: a supplier', x + 36, 90, 26, '#62635a'); g.fillStyle = '#d6d6cc'; g.fillRect(x + 36, 124, 448, 2);
-    say('Here are the details', x + 36, 172, 32, INK); say('for Friday’s order.', x + 36, 214, 32, INK);
-    say('Account 4021 7789 032', x + 36, 290, 32, INK, 600);
-    if (cover > 0) { box(x + 26, 264, 448 * cover, 54, INK, 12); if (cover > .9) say('Kept private', x + 250, 291, 27, LIME, 600, 'center'); }
-    box(x + 36, 340, 250, 10, '#d6d6cc', 5); box(x + 36, 364, 180, 10, '#d6d6cc', 5);
-    const done = gone > .05; box(40, 424, 520, 72, INK, 36); say(done ? 'Sent without the account number' : cover > 0 ? 'Removing the account number' : 'Checking before it goes', 300, 461, 27, done ? LIME : PAPER, 600, 'center'); });
-  /* asks first: the reply waits until a finger says yes */
-  const approval = board('#e4e4dc', (t, p) => { const press = p > .55, fly = out(p * 3.2 - 2), y = 40 - fly * 14;
-    box(40, y, 520, 290, '#fffffa', 26); say('Reply to Dana', 76, y + 56, 32, INK, 600); say(press ? 'Approved by you' : 'Not sent yet', 76, y + 98, 25, '#62635a');
-    ['Your renewal is ready', 'ahead of Friday.'].forEach((l, i) => say(l, 76, y + 168 + i * 44, 32, INK));
-    box(40, 362, 520, 92, press ? INK : LIME, 46); say(press ? 'Sent' : 'Yes, send it', 300, 409, 34, press ? LIME : INK, 600, 'center'); if (press) tick(232, 409, LIME, out((p - .55) * 8));
-    if (p < .72) { const m = out(p * 2.4), cx = 520 - 120 * m, cy = 540 - 122 * m, r = press && p < .62 ? 24 : 32; g.globalAlpha = .9; g.fillStyle = 'rgba(12,12,11,.22)'; g.beginPath(); g.arc(cx, cy, r + 12, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(cx, cy, r * .55, 0, 7); g.fill(); g.globalAlpha = 1; } });
-  const KIT = { doing: [6, doing], shield: [5.5, shield], approval: [5, approval], stats: [5, stats], work: [4, work], guard: [4, guard], ask: [4.5, ask], memory: [6, memory], letters: [30, letters], insurance: [7, insurance], legal: [8, legal], health: [7, health], finance: [7, finance], insisor: [8, insisor] };
+  /* the three promises on the home page: one simple picture each, with room to breathe */
+  const fade = p => Math.min(1, p * 12, (1 - p) * 12), ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  const bar = (x, y, w, h, col) => { if (w <= 0) return; g.fillStyle = col; g.beginPath(); g.roundRect(x, y, Math.max(w, h), h, h / 2); g.fill(); };
+  /* does the work: a page writes itself, then is done */
+  const doing = board(INK, (t, p) => { g.globalAlpha = fade(p); const L = [360, 300, 340, 220];
+    L.forEach((w, i) => { const y = 130 + i * 70, q = ease((p - .06 - i * .15) / .16); bar(120, y, w, 26, '#24251f'); bar(120, y, w * q, 26, i === 3 ? LIME : PAPER);
+      if (q > 0 && q < 1) { const x = 120 + Math.max(26, w * q); g.save(); g.shadowColor = LIME; g.shadowBlur = 40; g.fillStyle = LIME; g.beginPath(); g.arc(x, y + 13, 17, 0, 7); g.fill(); g.restore(); } });
+    const d = out((p - .7) * 6); if (d > 0) { g.fillStyle = LIME; g.beginPath(); g.arc(436, 353, 36 * d, 0, 7); g.fill(); tick(436, 355, INK, out((p - .76) * 6)); }
+    g.globalAlpha = 1; });
+  /* guards your data: a lock that snaps shut */
+  const shield = board(LIME, (t, p) => { const shut = ease((p - .28) / .14), open = ease((p - .9) / .08), up = 62 * (1 - shut + open), hit = Math.min(1, Math.max(0, (p - .42) / .3));
+    if (hit > 0 && hit < 1) { g.strokeStyle = INK; g.globalAlpha = (1 - hit) * .5; g.lineWidth = 8; g.beginPath(); g.arc(300, 310, 130 + 150 * out(hit), 0, 7); g.stroke(); g.globalAlpha = 1; }
+    const nudge = Math.sin(Math.min(1, Math.max(0, (p - .42) / .1)) * Math.PI) * 9;
+    g.strokeStyle = INK; g.lineWidth = 42; g.lineCap = 'round'; g.beginPath(); g.moveTo(230, 270 + nudge); g.lineTo(230, 185 - up + nudge); g.arc(300, 185 - up + nudge, 70, Math.PI, 0); g.lineTo(370, 270 - up * 1.5 + nudge); g.stroke();
+    box(170, 245 + nudge, 260, 200, INK, 44); g.fillStyle = LIME; g.beginPath(); g.arc(300, 325 + nudge, 26, 0, 7); g.fill(); box(290, 335 + nudge, 20, 52, LIME, 10); });
+  /* asks first: one button, waiting for your yes */
+  const approval = board('#e4e4dc', (t, p) => { const yes = out((p - .55) * 5), press = Math.sin(Math.min(1, Math.max(0, (p - .5) / .12)) * Math.PI), r = 118 - press * 16; g.globalAlpha = fade(p);
+    if (p < .52) [0, .5].forEach(o => { const k = (t * .55 + o) % 1; g.strokeStyle = INK; g.globalAlpha = fade(p) * (1 - k) * .28; g.lineWidth = 5; g.beginPath(); g.arc(300, 260, 118 + k * 110, 0, 7); g.stroke(); });
+    g.globalAlpha = fade(p); g.fillStyle = INK; g.beginPath(); g.arc(300, 260, r, 0, 7); g.fill();
+    if (yes > 0) { g.fillStyle = LIME; g.beginPath(); g.arc(300, 260, r * yes, 0, 7); g.fill(); g.save(); g.translate(300, 262); g.scale(4, 4); tick(0, 0, INK, out((p - .62) * 5)); g.restore(); }
+    else say('Yes?', 300, 264, 56, PAPER, 600, 'center');
+    g.globalAlpha = 1; });
+  /* menu pictures: each one shows what is on the page behind the link */
+  const ln = (d, col, w = 14) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(d)); };
+  const dot = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const MAIL = 'M-45 -30H45V30H-45ZM-45 -30L0 8L45 -30', DOC = 'M-30 -42H12L30 -24V42H-30ZM-14 -10H14M-14 14H14', CAL = 'M-40 -30H40V38H-40ZM-40 -8H40M-20 -42V-22M20 -42V-22', COIN = 'M0 -42A42 42 0 1 0 .1 -42M12 -16C0 -26 -18 -16 -6 -4C4 4 16 4 12 14C8 24 -8 22 -14 14M0 -30V-20M0 20V30';
+  const icon = (d, x, y, k, col, w = 9) => { g.save(); g.translate(x, y); g.scale(k, k); ln(d, col, w / k); g.restore(); };
+  const lab = (...a) => { if (W > 200) say(...a); };
+  const word = (s, y, col, px = 46) => lab(s, 300, y, px, col, 600, 'center');
+  /* how it works: a request travels, gets worked on, comes out done */
+  const mFlow = board('#1d1d18', (t, p) => { ln('M110 240H490', '#3d3e36'); const x = 110 + 380 * out(p * 1.25), at = x > 480 ? 2 : x > 290 ? 1 : 0;
+    [110, 300, 490].forEach((cx, i) => dot(cx, 240, 72, i <= at ? LIME : '#33342c'));
+    icon(MAIL, 110, 240, .9, INK); icon(DOC, 300, 240, .9, at >= 1 ? INK : PAPER); icon('M-28 2L-8 22L30 -18', 490, 240, 1.2, at >= 2 ? INK : PAPER, 14);
+    if (at < 2) dot(x, 240, 16, PAPER); word('Request → Done', 400, PAPER); });
+  /* your tools: the apps you have, plugged into TorchNova */
+  const mTools = board('#e4e4dc', (t, p) => { [[120, 130, MAIL], [480, 130, CAL], [120, 390, DOC], [480, 390, COIN]].forEach(([x, y, d], i) => { ln(`M${x} ${y}L300 260`, '#b9bab0', 10); const k = (t * .45 + i * .25) % 1; dot(x + (300 - x) * k, y + (260 - y) * k, 13, INK); box(x - 70, y - 62, 140, 124, '#fffffa', 30); icon(d, x, y, 1, INK); }); dot(300, 260, 82, INK); mark(300, 260, 92, LIME); });
+  /* you stay in control: switches you set */
+  const mControl = board(LIME, (t, p) => { [['Draft replies', p > .15], ['Send email', false], ['Pay a bill', false]].forEach(([s, on], i) => { const y = 75 + i * 135, k = on ? out((p - .15) * 4) : 0; box(55, y, 490, 108, PAPER, 28); lab(s, 90, y + 55, 40, INK, 600); if (W <= 200) box(90, y + 40, 220, 28, INK, 14); box(390, y + 27, 122, 56, k > .5 ? INK : '#c9c9bf', 28); dot(418 + 66 * k, y + 55, 21, k > .5 ? LIME : '#fff'); }); word('You choose', 495, INK); });
+  /* how data gets out: a leak stopped at the edge */
+  const mLeak = board('#1d1d18', (t, p) => { const go = out(Math.min(p, .5) * 2), back = out((p - .5) * 3), x = 130 + 200 * go - 70 * back;
+    g.strokeStyle = LIME; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.moveTo(410, 80); g.lineTo(410, 370); g.stroke();
+    if (p > .46 && p < .75) { g.globalAlpha = 1 - (p - .46) / .29; ln('M430 150L480 120M440 230H510M430 310L480 340', LIME, 10); g.globalAlpha = 1; }
+    box(x - 70, 140, 140, 170, PAPER, 22); icon('M-36 -30H36M-36 0H36M-36 30H10', x, 225, 1, INK); word(p > .48 ? 'Stopped' : 'Private file', 450, p > .48 ? LIME : PAPER); });
+  /* it remembers, privately: facts go in, nothing leaves */
+  const mMemory = board('#e4e4dc', (t, p) => { ln('M90 210L300 60L510 210V420H90Z', INK, 18); dot(300, 270, 88, INK); mark(300, 270, 98, LIME);
+    for (let i = 0; i < 3; i++) { const k = (t * .35 + i / 3) % 1, x = [140, 460, 300][i], y = [370, 370, 130][i]; g.globalAlpha = 1 - k * k; dot(x + (300 - x) * k, y + (270 - y) * k, 17, INK); g.globalAlpha = 1; }
+    word('Stays yours', 480, INK); });
+  /* our story: built in Calgary */
+  const mStory = board('#e4e4dc', (t, p) => { const d = out(p * 3) * 1, y = 190 - Math.abs(Math.sin(Math.min(1, p * 2) * Math.PI * 2)) * 30 * (1 - p); ln('M60 410H540', INK, 12); box(100, 320, 62, 90, '#c9c9bf', 6); box(175, 270, 56, 140, '#c9c9bf', 6); box(385, 300, 62, 110, '#c9c9bf', 6); box(460, 345, 44, 65, '#c9c9bf', 6);
+    g.fillStyle = INK; g.fill(new Path2D(`M300 ${y + 200}C230 ${y + 110} 205 ${y + 60} 205 ${y}A95 95 0 0 1 395 ${y}C395 ${y + 60} 370 ${y + 110} 300 ${y + 200}Z`)); dot(300, y, 58, LIME); mark(300, y, 66 * d, INK); word('Calgary, Canada', 485, INK); });
+  /* talk to us: you write, we answer */
+  const mTalk = board(LIME, (t, p) => { const a = out(p * 4), b = out((p - .4) * 4); g.globalAlpha = a; box(60, 90, 340, 150, INK, 70); [160, 230, 300].forEach((x, i) => dot(x, 165, 15 + 5 * Math.max(0, Math.sin(t * 5 - i)), PAPER)); g.globalAlpha = b; box(200, 280, 340, 150, PAPER, 70); lab('Let’s talk', 370, 357, 52, INK, 600, 'center'); g.globalAlpha = 1; });
+  const KIT = { mFlow: [4, mFlow], mTools: [6, mTools], mControl: [4, mControl], mLeak: [4, mLeak], mMemory: [6, mMemory], mStory: [4, mStory], mTalk: [4.5, mTalk], doing: [6, doing], shield: [5.5, shield], approval: [5, approval], stats: [5, stats], work: [4, work], guard: [4, guard], ask: [4.5, ask], memory: [6, memory], letters: [30, letters], insurance: [7, insurance], legal: [8, legal], health: [7, health], finance: [7, finance], insisor: [8, insisor] };
   const TOTAL = SHOTS.reduce((a, s) => a + s[0], 0);
   const one = KIT[c.dataset.shot], draw = time => { if (one) return one[1](time, (time % one[0]) / one[0]); let t = time % TOTAL; for (const [len, fn] of SHOTS) { if (t < len) return fn(time, t / len); t -= len; } };
   let clock = still ? (one ? one[0] * .8 : TOTAL - .2) : 0, last = 0;
