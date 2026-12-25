@@ -213,3 +213,8 @@ footer .huge{font-size:min(10.6vw,148px)!important;line-height:1;text-align:cent
 .sub b{align-self:end;padding:0;font-size:16px}
 .sub span{align-self:start;padding:2px 0 0;font-size:13px;line-height:1.3}
 }
+
+/* phones: the opening fills the whole screen even once the browser bar slides away, so nothing peeks under it */
+@media(max-width:860px){.hero.film{height:calc(100vh + 80px);height:calc(100lvh + 80px);padding-bottom:calc(100lvh - 100svh + 80px)}}
+/* phones: shorter slides under "Second brain for your business" */
+@media(max-width:860px){.trio3 canvas{height:40svh}.sec>.wide{height:54svh}}
