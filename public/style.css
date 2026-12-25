@@ -195,3 +195,8 @@ main>section.wall[class]{min-height:78svh;align-items:center}
 @media(max-width:860px){.hero.film .in{padding-top:20px}}
 /* the About bars were the same grey as their background */
 .stat{gap:12px;padding:0 20px}.stat div{border-radius:18px 18px 0 0}.stat div:first-child{background:#fff}.stat div+div{background:#d4ff3f}
+/* the logo: the name in capitals, wide face */
+@font-face{font-family:Wide;src:url(/fonts/wide.woff2) format("woff2");font-weight:100 900;font-stretch:125%;font-display:swap}
+.logo,.huge{font-family:Wide,sans-serif;font-stretch:125%;font-weight:850;letter-spacing:-.02em}
+.logo{font-size:21px}
+footer .huge{font-size:min(10.6vw,148px)!important;line-height:1;text-align:center;margin:40px 0 0;padding-bottom:.25em}
