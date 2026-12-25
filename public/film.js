@@ -3,7 +3,7 @@ document.querySelectorAll('canvas#film, canvas[data-shot]').forEach(c => {
   const g = c.getContext('2d'), INK = '#0c0c0b', PAPER = '#f2f2ec', LIME = '#d4ff3f', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const star = new Path2D(document.querySelector('header').dataset.path), low = document.createElement('canvas'), lg = low.getContext('2d');
   let W, H, U, seen = true;
-  const size = () => { const r = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; U = Math.min(W, H * 1.4); c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
+  const size = () => { const r = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; U = innerWidth <= 860 && W > 300 ? Math.min(W * 1.7, H * 1.4) : Math.min(W, H * 1.4); c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); };
   const out = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 4);
   const fill = col => { g.fillStyle = col; g.fillRect(0, 0, W, H); };
   const font = (px, w = 600) => { g.font = `${w} ${px}px RCB, system-ui`; };
@@ -45,9 +45,9 @@ document.querySelectorAll('canvas#film, canvas[data-shot]').forEach(c => {
   const guard = t => { rings(t * .6); coin(W / 2, H / 2, Math.min(W, H) * .24, INK, LIME); };
   const ask = (t, p) => { fill(PAPER); const y = H / 2, s = H * .17; pill(W * .08, y - s * 1.3, 'Renewal is ready', '#e2e2da', INK, p * 5); pill(W * .08, y - s * .25, 'Send it to Dana?', '#e2e2da', INK, p * 5 - .8); pill(W * .92, y + s * 1.1, p > .66 ? 'Sent. You said yes.' : 'Yes, send it', p > .66 ? INK : LIME, p > .66 ? LIME : INK, p * 5 - 1.6, true); };
   /* One drawing per industry, laid out on a 600 x 520 board and scaled to fit. */
-  const board = (bg, fn) => (t, p) => { fill(bg); const k = Math.min(W / 640, H / 560); g.save(); g.translate((W - 600 * k) / 2, (H - 520 * k) / 2); g.scale(k, k); fn(t, p); g.restore(); };
+  const board = (bg, fn) => (t, p) => { fill(bg); const k = Math.min(W / (W < 600 ? 576 : 640), H / 560); g.save(); g.translate((W - 600 * k) / 2, (H - 520 * k) / 2); g.scale(k, k); fn(t, p); g.restore(); };
   const box = (x, y, w, h, col, r = 16) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
-  const say = (text, x, y, px, col, weight = 500, align = 'left') => { font(px, weight); g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(text, x, y); g.textAlign = 'left'; };
+  const say = (text, x, y, px, col, weight = 500, align = 'left') => { font(W < 600 ? Math.max(px, 27) : px, weight); g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(text, x, y); g.textAlign = 'left'; };
   const tick = (x, y, col, k = 1) => { if (k <= 0) return; g.strokeStyle = col; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - 11, y); g.lineTo(x - 3, y + 8); g.lineTo(x - 3 + 16 * k, y + 8 - 18 * k); g.stroke(); };
   /* insurance: the week runs toward the renewal date, and the new oven joins the policy */
   const insurance = board(INK, (t, p) => { const day = out(p * 1.5);
@@ -94,7 +94,28 @@ document.querySelectorAll('canvas#film, canvas[data-shot]').forEach(c => {
     const yes = p > .6; box(62, 352, 476, 58, yes ? INK : LIME, 29); say(yes ? 'Approved by the front desk' : 'Approve', 300, 381, 24, yes ? PAPER : INK, 600, 'center');
     const saved = out(p * 5 - 3.4); if (saved > 0) { g.globalAlpha = saved; tick(76, 448, INK, saved); say('Saved to Maria’s file', 104, 448, 23, INK); g.globalAlpha = 1; }
     say('Sample data', 538, 448, 19, '#8a8b80', 500, 'right'); });
-  const KIT = { stats: [5, stats], work: [4, work], guard: [4, guard], ask: [4.5, ask], memory: [6, memory], letters: [30, letters], insurance: [7, insurance], legal: [8, legal], health: [7, health], finance: [7, finance], insisor: [8, insisor] };
+  /* the three promises on the home page, each with its own picture */
+  /* does the work: four jobs, finished one after another */
+  const doing = board(INK, (t, p) => { [['Renewal', 'Cole’s Bakery'], ['Referral', 'Maria L.'], ['Contract', 'Northfield Supply'], ['Reminder', 'Delta Movers']].forEach(([a, b], i) => {
+    const y = 24 + i * 122, q = Math.min(1, Math.max(0, p * 5 - i)), done = q >= 1;
+    box(20, y, 560, 104, done ? LIME : '#1d1d1a', 22); say(a, 50, y + 37, 32, done ? INK : PAPER, 600); say(b, 50, y + 75, 24, done ? '#2f3022' : '#8e8f84');
+    if (done) { box(496, y + 26, 52, 52, INK, 26); tick(520, y + 51, LIME, out((p * 5 - i - 1) * 3)); }
+    else { box(360, y + 46, 190, 12, '#33342e', 6); if (q > 0) box(360, y + 46, Math.max(12, 190 * q), 12, LIME, 6); } }); });
+  /* guards your data: an email on its way out, the private line covered before it leaves */
+  const shield = board(LIME, (t, p) => { const cover = out(p * 2.6 - .7), gone = out(p * 3.4 - 2.1), x = 40 + gone * 14;
+    box(x, 36, 520, 360, PAPER, 26); say('To: a supplier', x + 36, 90, 26, '#62635a'); g.fillStyle = '#d6d6cc'; g.fillRect(x + 36, 124, 448, 2);
+    say('Here are the details', x + 36, 172, 32, INK); say('for Friday’s order.', x + 36, 214, 32, INK);
+    say('Account 4021 7789 032', x + 36, 290, 32, INK, 600);
+    if (cover > 0) { box(x + 26, 264, 448 * cover, 54, INK, 12); if (cover > .9) say('Kept private', x + 250, 291, 27, LIME, 600, 'center'); }
+    box(x + 36, 340, 250, 10, '#d6d6cc', 5); box(x + 36, 364, 180, 10, '#d6d6cc', 5);
+    const done = gone > .05; box(40, 424, 520, 72, INK, 36); say(done ? 'Sent without the account number' : cover > 0 ? 'Removing the account number' : 'Checking before it goes', 300, 461, 27, done ? LIME : PAPER, 600, 'center'); });
+  /* asks first: the reply waits until a finger says yes */
+  const approval = board('#e4e4dc', (t, p) => { const press = p > .55, fly = out(p * 3.2 - 2), y = 40 - fly * 14;
+    box(40, y, 520, 290, '#fffffa', 26); say('Reply to Dana', 76, y + 56, 32, INK, 600); say(press ? 'Approved by you' : 'Not sent yet', 76, y + 98, 25, '#62635a');
+    ['Your renewal is ready', 'ahead of Friday.'].forEach((l, i) => say(l, 76, y + 168 + i * 44, 32, INK));
+    box(40, 362, 520, 92, press ? INK : LIME, 46); say(press ? 'Sent' : 'Yes, send it', 300, 409, 34, press ? LIME : INK, 600, 'center'); if (press) tick(232, 409, LIME, out((p - .55) * 8));
+    if (p < .72) { const m = out(p * 2.4), cx = 520 - 120 * m, cy = 540 - 122 * m, r = press && p < .62 ? 24 : 32; g.globalAlpha = .9; g.fillStyle = 'rgba(12,12,11,.22)'; g.beginPath(); g.arc(cx, cy, r + 12, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(cx, cy, r * .55, 0, 7); g.fill(); g.globalAlpha = 1; } });
+  const KIT = { doing: [6, doing], shield: [5.5, shield], approval: [5, approval], stats: [5, stats], work: [4, work], guard: [4, guard], ask: [4.5, ask], memory: [6, memory], letters: [30, letters], insurance: [7, insurance], legal: [8, legal], health: [7, health], finance: [7, finance], insisor: [8, insisor] };
   const TOTAL = SHOTS.reduce((a, s) => a + s[0], 0);
   const one = KIT[c.dataset.shot], draw = time => { if (one) return one[1](time, (time % one[0]) / one[0]); let t = time % TOTAL; for (const [len, fn] of SHOTS) { if (t < len) return fn(time, t / len); t -= len; } };
   let clock = still ? (one ? one[0] * .8 : TOTAL - .2) : 0, last = 0;
